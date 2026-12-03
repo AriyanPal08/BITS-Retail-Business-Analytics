@@ -263,7 +263,7 @@ with hero_art:
           <circle cx="451" cy="83" r="4"/><circle cx="456" cy="278" r="3.5"/><circle cx="392" cy="37" r="3"/><circle cx="375" cy="329" r="3"/>
         </g>
         <g class="core-nodes" fill="{tokens['network_core_node']}"><circle cx="260" cy="180" r="7"/><circle cx="191" cy="105" r="3"/><circle cx="332" cy="250" r="3"/><circle cx="302" cy="95" r="2.5"/></g>
-        <g fill="{tokens['text_secondary']}" font-family="'Space Grotesk',sans-serif" font-size="10" letter-spacing="2.2">
+        <g fill="{tokens['text_secondary']}" font-family="'Space Mono',monospace" font-size="9.5" letter-spacing="1.6">
           <text x="24" y="88">CUSTOMERS</text><text x="8" y="255">REGIONS</text><text x="89" y="357">ORDERS</text>
           <text x="413" y="63">PRODUCTS</text><text x="417" y="302">SIGNALS</text><text x="364" y="20">MIX</text>
         </g>

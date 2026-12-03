@@ -8,7 +8,7 @@ def build_css(mode: str | None = "dark") -> str:
     kpi = t["kpi"]
     return f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;350;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&display=swap');
 
 :root {{
   color-scheme: {t['color_scheme']};
@@ -53,7 +53,7 @@ def build_css(mode: str | None = "dark") -> str:
 html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
   background-color: var(--ri-bg) !important;
   color: var(--ri-text) !important;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 350;
 }}
 
@@ -68,7 +68,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 [data-baseweb="select"],
 [data-baseweb="input"],
 button[kind] {{
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
 }}
 
 [data-testid="stIconMaterial"],
@@ -156,7 +156,7 @@ section.main [data-testid="stMarkdownContainer"] p,
 
 section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
   color: var(--ri-ink) !important;
-  font-family: 'Space Grotesk', sans-serif !important;
+  font-family: 'Syne', sans-serif !important;
   letter-spacing: -0.025em;
   font-weight: 500 !important;
 }}
@@ -175,7 +175,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font: 500 0.68rem 'Space Grotesk', sans-serif;
+  font: 500 0.68rem 'Syne', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ri-muted);
@@ -189,7 +189,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
   border: 1px solid var(--ri-border);
   background: var(--ri-surface);
   color: var(--ri-primary-ink);
-  font: 500 0.68rem 'Space Grotesk', sans-serif;
+  font: 500 0.68rem 'Syne', sans-serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }}
@@ -223,7 +223,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
   display: none !important;
 }}
 .st-key-theme_mode_toggle div[role="radiogroup"] label p {{
-  font: 500 0.75rem 'Space Grotesk', sans-serif !important;
+  font: 500 0.75rem 'Syne', sans-serif !important;
   letter-spacing: 0.04em;
   color: var(--ri-text) !important;
   margin: 0 !important;
@@ -262,7 +262,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
 }}
 .hero-kicker {{
   position: relative;
-  font: 500 0.72rem 'Space Grotesk', sans-serif;
+  font: 500 0.72rem 'Syne', sans-serif;
   letter-spacing: 0.19em;
   color: var(--ri-primary-ink);
   text-transform: uppercase;
@@ -281,18 +281,18 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
 }}
 .hero-title {{
   position: relative;
-  font-family: 'Outfit', sans-serif !important;
-  font-size: clamp(2.65rem, 4.9vw, 5rem);
+  font-family: 'Syne', sans-serif !important;
+  font-size: clamp(2.5rem, 4.4vw, 4.45rem);
   line-height: 0.99;
-  font-weight: 300 !important;
-  letter-spacing: -0.055em !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.045em !important;
   margin: 1rem 0 0.95rem;
   color: var(--ri-ink) !important;
 }}
 .hero-title em {{
   font-style: normal;
   color: var(--ri-secondary-ink);
-  font-weight: 400;
+  font-weight: 700;
 }}
 .hero-copy {{
   position: relative;
@@ -309,7 +309,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
   display: flex;
   align-items: center;
   margin-top: 1.55rem;
-  font: 400 0.74rem 'Space Grotesk', sans-serif;
+  font: 400 0.74rem 'Syne', sans-serif;
   letter-spacing: 0.075em;
   color: var(--ri-muted);
 }}
@@ -378,7 +378,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
   position: absolute;
   right: 7%;
   bottom: 4%;
-  font: 500 0.64rem 'Space Grotesk', sans-serif;
+  font: 500 0.64rem 'Syne', sans-serif;
   letter-spacing: 0.19em;
   color: var(--ri-muted);
   display: flex;
@@ -453,7 +453,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
   z-index: 1;
 }}
 .metric-label {{
-  font: 500 0.67rem 'Space Grotesk', sans-serif;
+  font: 500 0.67rem 'Syne', sans-serif;
   letter-spacing: 0.12em;
   line-height: 1.35;
   color: var(--ri-text);
@@ -471,7 +471,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
   position: relative;
   z-index: 1;
   margin: 0.78rem 0 0.34rem;
-  font: 400 clamp(1.55rem, 2.3vw, 2.15rem) 'Outfit', sans-serif;
+  font: 400 clamp(1.55rem, 2.3vw, 2.15rem) 'Bricolage Grotesque', sans-serif;
   letter-spacing: -0.04em;
   line-height: 1.1;
   color: var(--ri-ink);
@@ -481,7 +481,7 @@ section.main h1, section.main h2, section.main h3, h1, h2, h3 {{
 .metric-context {{
   position: relative;
   z-index: 1;
-  font: 400 0.6rem 'Space Grotesk', sans-serif;
+  font: 400 0.6rem 'Syne', sans-serif;
   letter-spacing: 0.095em;
   color: var(--ri-muted);
 }}
@@ -562,7 +562,7 @@ div[data-testid="stAlert"] svg {{
   display: none !important;
 }}
 .st-key-active_question div[role="radiogroup"] label p {{
-  font: 500 0.82rem 'Space Grotesk', sans-serif !important;
+  font: 500 0.82rem 'Syne', sans-serif !important;
   color: var(--ri-text) !important;
   margin: 0 !important;
   letter-spacing: -0.01em;
@@ -682,7 +682,7 @@ div[data-baseweb="popover"] li:hover,
   border: 1px solid var(--ri-border-strong) !important;
   border-radius: 12px !important;
   padding: 0.52rem 1.05rem !important;
-  font: 500 0.85rem 'Space Grotesk', sans-serif !important;
+  font: 500 0.85rem 'Syne', sans-serif !important;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }}
 [data-testid="stDownloadButton"] button:hover {{
@@ -693,7 +693,7 @@ div[data-baseweb="popover"] li:hover,
 
 /* Question Stage Header & Explanation Card */
 .question-kicker {{
-  font: 500 0.68rem 'Space Grotesk', sans-serif;
+  font: 500 0.68rem 'Syne', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ri-primary-ink);
@@ -736,7 +736,7 @@ div[data-testid="stPlotlyChart"] {{
 
 /* Editorial Theme-Aware Data Tables */
 .ri-table-title {{
-  font: 500 0.74rem 'Space Grotesk', sans-serif;
+  font: 500 0.74rem 'Syne', sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ri-primary-ink);
@@ -755,7 +755,7 @@ div[data-testid="stPlotlyChart"] {{
 .ri-table {{
   width: 100%;
   border-collapse: collapse;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 0.89rem;
   font-variant-numeric: tabular-nums;
   color: var(--ri-text);
@@ -763,7 +763,7 @@ div[data-testid="stPlotlyChart"] {{
 .ri-table thead th {{
   background: var(--ri-table-head);
   color: var(--ri-ink);
-  font: 500 0.72rem 'Space Grotesk', sans-serif;
+  font: 500 0.72rem 'Syne', sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: left;
@@ -790,7 +790,7 @@ div[data-testid="stPlotlyChart"] {{
 
 /* Decision & Insight Cards (Staggered Reveal) */
 .decision-kicker {{
-  font: 500 0.7rem 'Space Grotesk', sans-serif;
+  font: 500 0.7rem 'Syne', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ri-primary-ink);
@@ -821,13 +821,13 @@ div[data-testid="stPlotlyChart"] {{
   border-top: 2.5px solid var(--ri-primary);
 }}
 .finding-index {{
-  font: 500 0.68rem 'Space Grotesk', sans-serif;
+  font: 500 0.68rem 'Syne', sans-serif;
   letter-spacing: 0.14em;
   color: var(--ri-primary-ink);
   text-transform: uppercase;
 }}
 .finding-title, .action-title {{
-  font: 500 1.04rem 'Outfit', sans-serif;
+  font: 500 1.04rem 'Bricolage Grotesque', sans-serif;
   letter-spacing: -0.02em;
   margin: 0.6rem 0 0.5rem;
   color: var(--ri-ink);
@@ -864,7 +864,7 @@ div[data-testid="stPlotlyChart"] {{
   padding: 1.35rem;
 }}
 .action-kicker {{
-  font: 500 0.68rem 'Space Grotesk', sans-serif;
+  font: 500 0.68rem 'Syne', sans-serif;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--ri-secondary-ink);

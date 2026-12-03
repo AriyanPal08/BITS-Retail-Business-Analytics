@@ -21,11 +21,11 @@ def theme_chart(fig: go.Figure, theme_mode: str | None = None) -> go.Figure:
     fig.update_layout(
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
-        font={'family': 'Outfit, sans-serif', 'size': 13, 'color': c['ink']},
-        title={'font': {'family': 'Space Grotesk, sans-serif', 'size': 15, 'color': c['ink']}, 'x': 0.01, 'xanchor': 'left', 'automargin': True},
+        font={'family': 'Bricolage Grotesque, sans-serif', 'size': 13, 'color': c['ink']},
+        title={'font': {'family': 'Syne, sans-serif', 'size': 15, 'color': c['ink']}, 'x': 0.01, 'xanchor': 'left', 'automargin': True},
         legend={'font': {'color': c['ink'], 'size': 12}, 'title': {'font': {'color': c['ink'], 'size': 12}}, 'bgcolor': 'rgba(0,0,0,0)'},
         hoverlabel={
-            'font_family': 'Outfit, sans-serif',
+            'font_family': 'Bricolage Grotesque, sans-serif',
             'bgcolor': t['tooltip_bg'],
             'bordercolor': t['tooltip_border'],
             'font': {'color': c['ink'], 'size': 12},
@@ -56,11 +56,11 @@ def theme_chart(fig: go.Figure, theme_mode: str | None = None) -> go.Figure:
         )
     for trace in fig.data:
         if isinstance(trace, (go.Bar, go.Scatter)) and getattr(trace, 'text', None) is not None:
-            trace.textfont = {'color': c['ink'], 'size': 11, 'family': 'Outfit, sans-serif'}
+            trace.textfont = {'color': c['ink'], 'size': 11, 'family': 'Bricolage Grotesque, sans-serif'}
         if isinstance(trace, go.Heatmap):
-            trace.textfont = {'color': c['ink'], 'size': 11, 'family': 'Outfit, sans-serif'}
+            trace.textfont = {'color': c['ink'], 'size': 11, 'family': 'Bricolage Grotesque, sans-serif'}
             trace.colorbar = {'tickfont': {'color': c['ink'], 'size': 11}, 'title': {'font': {'color': c['ink'], 'size': 12}}}
-    fig.update_annotations(font={'color': c['ink'], 'family': 'Space Grotesk, sans-serif', 'size': 13})
+    fig.update_annotations(font={'color': c['ink'], 'family': 'Syne, sans-serif', 'size': 13})
     return fig
 
 
