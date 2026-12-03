@@ -39,9 +39,17 @@ def load_audit(path):
     return obj.get('future_date_audit',obj)
 
 df=load_data(str(DATA)); audit=load_audit(str(AUDIT)) if AUDIT.exists() else {}
-st.title('Retail business intelligence')
-st.caption('BITS Pilani Digital | 2024-2026 source files | INR | Historical performance evaluated as of 3 Dec 2026')
-st.markdown('<div class="creator-badge">Created by Ariyan Pal · 2025EB1100270</div>', unsafe_allow_html=True)
+st.markdown('''
+<section class="hero-shell">
+  <div>
+    <div class="hero-kicker">BITS Pilani Digital · Retail intelligence</div>
+    <div class="hero-title"><span>See the story</span><br><em>behind the numbers.</em></div>
+    <p class="hero-copy">A filterable view of sales, contribution, regional performance, product mix and discount signals across the 2024–2026 source files.</p>
+  </div>
+  <div class="hero-chip">Created by Ariyan Pal · 2025EB1100270</div>
+</section>
+''', unsafe_allow_html=True)
+st.caption('Historical performance is evaluated as of 3 Dec 2026 · Currency: INR')
 
 with st.sidebar:
     st.header('Filters')

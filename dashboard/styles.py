@@ -6,6 +6,32 @@ CSS = """
   --dashboard-glow: rgba(255, 75, 110, .18);
 }
 .block-container {max-width: 1440px; padding-top: 1.2rem; padding-bottom: 3.5rem;}
+/* A quiet, product-style canvas that adapts to Streamlit light/dark themes. */
+[data-testid="stAppViewContainer"] {
+  background:
+    radial-gradient(circle at 8% 2%, rgba(124, 92, 255, .12), transparent 26rem),
+    radial-gradient(circle at 92% 12%, rgba(255, 75, 110, .10), transparent 23rem),
+    var(--background-color);
+}
+[data-testid="stHeader"] {background: transparent;}
+.hero-shell {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem 1.65rem 1.35rem;
+  margin-bottom: 1.1rem;
+  border: 1px solid rgba(128, 128, 128, .22);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(124,92,255,.08));
+  box-shadow: 0 18px 55px rgba(0,0,0,.10);
+}
+.hero-kicker {font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; opacity: .70;}
+.hero-title {font-size: clamp(2rem, 4vw, 3.7rem); line-height: .98; font-weight: 800; letter-spacing: -.055em; margin: .35rem 0 .55rem;}
+.hero-title span {color: var(--text-color);}
+.hero-title em {font-style: normal; background: linear-gradient(100deg, var(--dashboard-accent), var(--dashboard-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent;}
+.hero-copy {max-width: 46rem; margin: 0; opacity: .72; font-size: .96rem;}
+.hero-chip {white-space: nowrap; padding: .55rem .85rem; border-radius: 999px; background: var(--secondary-background-color); border: 1px solid rgba(128,128,128,.22); font-size: .78rem; opacity: .82;}
 
 /* Theme-safe surfaces: inherit Streamlit's current foreground/background. */
 div[data-testid="stMetric"] {
@@ -39,7 +65,10 @@ h1 {
 h2, h3 {font-weight: 700 !important;}
 div[data-testid="stAlert"] {border-radius: 14px;}
 div[data-baseweb="tab-list"] {gap: 8px;}
-button[data-baseweb="tab"] {border-radius: 10px 10px 0 0;}
+button[data-baseweb="tab"] {border-radius: 999px; padding: .55rem .95rem;}
+button[data-baseweb="tab"] p {font-weight: 600;}
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {border-radius: 12px;}
 div[data-testid="stSidebar"] {border-right: 1px solid rgba(128, 128, 128, .22);}
 .creator-badge {
   display: inline-block;
