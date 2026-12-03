@@ -2,15 +2,40 @@
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import streamlit as st
 
-NAVY='#17324D'; TEAL='#118A8A'; GOLD='#D89B37'; RED='#C75450'; BLUE='#4C78A8'
+NAVY='#5E93B5'; TEAL='#52A89C'; GOLD='#E1AA50'; RED='#D86F61'; BLUE='#668BC5'
 MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 
+def theme_chart(fig):
+    try:
+        theme=st.context.theme
+        base=theme.get('base','light') if theme else 'light'
+    except Exception:
+        base=st.get_option('theme.base') or 'light'
+    dark=base=='dark'
+    ink='#F2EEE7' if dark else '#293438'
+    grid='rgba(230,238,235,.14)' if dark else 'rgba(41,52,56,.12)'
+    fig.update_layout(
+        paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
+        font={'family':'DM Sans, sans-serif','color':ink},
+        title_font={'family':'Space Grotesk, sans-serif','size':18,'color':ink},
+        legend_font={'color':ink}, hoverlabel={'font_family':'DM Sans, sans-serif'},
+    )
+    fig.update_xaxes(color=ink,gridcolor=grid,zerolinecolor=grid,title_font={'color':ink},tickfont={'color':ink})
+    fig.update_yaxes(color=ink,gridcolor=grid,zerolinecolor=grid,title_font={'color':ink},tickfont={'color':ink})
+    for trace in fig.data:
+        if isinstance(trace,go.Heatmap):
+            trace.textfont={'color':ink,'size':10}
+            if dark:
+                trace.colorscale=[[0,'#26383b'],[.55,'#548984'],[1,'#b7d6c8']]
+    return fig
+
 def money_axis(fig, axis='y'):
-    fig.update_layout(hovermode='closest',font={'family':'Arial, sans-serif','color':NAVY},paper_bgcolor='white',plot_bgcolor='white',margin={'l':60,'r':20,'t':55,'b':45})
+    fig.update_layout(hovermode='closest',font={'family':'DM Sans, sans-serif'},paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',margin={'l':60,'r':20,'t':55,'b':45})
     fig.update_yaxes(gridcolor='#E3E9EE',zerolinecolor='#93A0AA',title_text='INR lakh',tickformat=',.0f',ticksuffix=' L')
     fig.update_xaxes(showgrid=False)
-    return fig
+    return theme_chart(fig)
 
 def annual_sales(df):
     x=df.groupby('Source_Year',as_index=False).agg(Net_Sales=('Net_Sales','sum'),Transactions=('Order_ID','size'))
@@ -20,7 +45,7 @@ def annual_sales(df):
     fig=go.Figure(go.Bar(x=labels,y=x.Net_Sales/100000,marker_color=[palette[int(y)] for y in x.Source_Year],text=[f'{v/100000:,.1f} L' for v in x.Net_Sales],textposition='outside',customdata=x[['Transactions']].values,hovertemplate='%{x}<br>Net sales: INR %{y:,.2f} lakh<br>Transactions: %{customdata[0]}<extra></extra>'))
     fig.update_layout(title='Annual file totals and 2026-to-date sales',yaxis_title='Net sales (INR lakh)',xaxis_title='',showlegend=False,margin={'l':65,'r':20,'t':55,'b':55})
     fig.update_yaxes(tickformat=',.0f',ticksuffix=' L',gridcolor='#E3E9EE',rangemode='tozero')
-    return fig
+    return theme_chart(fig)
 
 def monthly_sales(df):
     d=df.copy(); d['Month']=pd.to_datetime(d.Order_Date).dt.month
@@ -34,7 +59,7 @@ def monthly_sales(df):
         fig.add_trace(go.Scatter(x=[MONTHS[i-1] for i in g.index],y=g.values/100000,name='2026 future-dated rows',mode='markers',marker={'color':RED,'size':11,'symbol':'diamond'},hovertemplate='%{x}<br>INR %{y:,.2f} lakh<extra>Future-dated source rows</extra>'))
     fig.update_layout(title='Monthly net sales: source years vs 2026 future-dated rows',xaxis_title='Month',yaxis_title='Net sales (INR lakh)',legend_title='Period',margin={'l':65,'r':20,'t':55,'b':45})
     fig.update_yaxes(tickformat=',.0f',ticksuffix=' L',gridcolor='#E3E9EE',rangemode='tozero')
-    return fig
+    return theme_chart(fig)
 
 def seasonality_heatmap(df):
     d=df.copy();d['Month']=pd.to_datetime(d.Order_Date).dt.month
@@ -48,7 +73,7 @@ def seasonality_heatmap(df):
         rows.append((g/100000).tolist());labels.append('2026 future-dated')
     fig=go.Figure(go.Heatmap(z=rows,x=MONTHS,y=labels,colorscale=[[0,'#F2F7F7'],[.55,'#79B8B4'],[1,TEAL]],colorbar={'title':'INR lakh'},hovertemplate='%{y}<br>%{x}: INR %{z:,.2f} lakh<extra></extra>',text=[[f'{v:.1f}' if v else '' for v in row] for row in rows],texttemplate='%{text}',textfont={'size':10,'color':NAVY},zmin=0))
     fig.update_layout(title='Monthly sales seasonality by year',xaxis_title='Month',yaxis_title='',margin={'l':130,'r':20,'t':55,'b':45})
-    return fig
+    return theme_chart(fig)
 
 def regional_scatter(df):
     x=df.groupby('Region',as_index=False).agg(Net_Sales=('Net_Sales','sum'),Estimated_Contribution_Profit=('Estimated_Contribution_Profit','sum'),Transactions=('Order_ID','size'))
@@ -57,7 +82,7 @@ def regional_scatter(df):
     fig.update_traces(textposition='top center',hovertemplate='%{text}<br>Sales INR %{x:,.2f} lakh<br>Contribution INR %{y:,.2f} lakh<br>Margin %{customdata[1]:.1f}%<br>Transactions %{customdata[0]}<extra></extra>')
     fig.update_layout(xaxis_title='Net sales (INR lakh)',yaxis_title='Estimated contribution profit (INR lakh)',margin={'l':65,'r':20,'t':55,'b':45})
     fig.update_yaxes(zeroline=True,zerolinecolor='#7D8993',gridcolor='#E3E9EE')
-    return fig
+    return theme_chart(fig)
 
 def regional_margin(df):
     x=df.groupby('Region',as_index=False).agg(Net_Sales=('Net_Sales','sum'),Estimated_Contribution_Profit=('Estimated_Contribution_Profit','sum'))
@@ -66,7 +91,7 @@ def regional_margin(df):
     fig=go.Figure(go.Bar(x=x.Margin_Pct,y=x.Region,orientation='h',marker_color=[RED if v==x.Margin_Pct.min() else TEAL for v in x.Margin_Pct],text=[f'{v:.1f}%' for v in x.Margin_Pct],textposition='outside',customdata=x[['Net_Sales','Estimated_Contribution_Profit']].values,hovertemplate='%{y}<br>Estimated margin %{x:.1f}%<br>Sales INR %{customdata[0]:,.0f}<br>Contribution INR %{customdata[1]:,.0f}<extra></extra>'))
     fig.update_layout(title='Estimated contribution margin by region',xaxis_title='Estimated contribution margin (%)',yaxis_title='',margin={'l':75,'r':45,'t':55,'b':45})
     fig.update_xaxes(zeroline=True,gridcolor='#E3E9EE',ticksuffix='%')
-    return fig
+    return theme_chart(fig)
 
 def category_contribution(df):
     x=df.groupby('Category',as_index=False).agg(Net_Sales=('Net_Sales','sum'),Estimated_Contribution_Profit=('Estimated_Contribution_Profit','sum'))
@@ -76,7 +101,7 @@ def category_contribution(df):
     fig.add_trace(go.Bar(name='Est. contribution profit',x=x.Category,y=x.Estimated_Contribution_Profit/100000,marker_color=GOLD,hovertemplate='%{x}<br>Estimated contribution INR %{y:,.2f} lakh<extra></extra>'))
     fig.update_layout(title='Category sales and contribution',barmode='group',xaxis_title='Category',yaxis_title='INR lakh',legend_title='Measure',margin={'l':65,'r':20,'t':55,'b':55})
     fig.update_yaxes(tickformat=',.0f',ticksuffix=' L',gridcolor='#E3E9EE',rangemode='tozero')
-    return fig
+    return theme_chart(fig)
 
 def subcategory_contribution(df):
     x=df.groupby(['Category','Subcategory'],as_index=False).agg(Net_Sales=('Net_Sales','sum'),Estimated_Contribution_Profit=('Estimated_Contribution_Profit','sum'))
@@ -86,7 +111,7 @@ def subcategory_contribution(df):
     fig.add_trace(go.Bar(name='Est. contribution profit',y=x.Label,x=x.Estimated_Contribution_Profit/100000,orientation='h',marker_color=GOLD,hovertemplate='%{y}<br>Estimated contribution INR %{x:,.2f} lakh<extra></extra>'))
     fig.update_layout(title='Subcategory sales and estimated contribution',barmode='group',xaxis_title='INR lakh',yaxis_title='',legend_title='Measure',height=max(430,24*len(x)+100),margin={'l':190,'r':20,'t':55,'b':45})
     fig.update_xaxes(tickformat=',.0f',ticksuffix=' L',gridcolor='#E3E9EE',rangemode='tozero')
-    return fig
+    return theme_chart(fig)
 
 def discount_scatter(df):
     x=df.copy();x['Discount_Percent']=100*x.Discount_Pct;x['Margin_Percent']=100*x.Estimated_Contribution_Margin
@@ -97,7 +122,7 @@ def discount_scatter(df):
     ymin=float(x.Margin_Percent.min());ymax=float(x.Margin_Percent.max())
     fig.update_yaxes(range=[min(0,ymin-2),max(0,ymax+2)],gridcolor='#E3E9EE',ticksuffix='%')
     fig.update_xaxes(range=[-1,100*x.Discount_Pct.max()+2],gridcolor='#E3E9EE',ticksuffix='%')
-    return fig
+    return theme_chart(fig)
 
 def discount_band_profit(df):
     order=['0%','>0-10%','>10-20%','>20%']
@@ -108,4 +133,4 @@ def discount_band_profit(df):
     fig.update_layout(title='Total estimated contribution by discount band',xaxis_title='Discount band',yaxis_title='Estimated contribution (INR lakh)',margin={'l':75,'r':25,'t':55,'b':45},showlegend=False)
     low=min(float(values.min()),0);high=max(float(values.max()),0)
     fig.update_yaxes(range=[low*1.25 if low else -0.02,high*1.15 if high else 0.1],zeroline=True,zerolinecolor=NAVY,gridcolor='#E3E9EE',tickformat=',.1f',ticksuffix=' L')
-    return fig
+    return theme_chart(fig)

@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import json
+from html import escape
 import pandas as pd
 import streamlit as st
 
@@ -135,28 +136,37 @@ with q4:
 
 with q5:
     st.subheader('Based on your analysis, which two actions should management prioritize, and why?')
-    st.markdown('### Three connected findings')
     a=s['annual']; same=s['same_period']; cats=s['category']; regions_summary=s['region']; bands=s['discount_bands']
+    findings=[]
     if 2024 in set(a.Source_Year) and 2025 in set(a.Source_Year):
         g=float(a.loc[a.Source_Year.eq(2025),'Sales_Growth_Pct'].iloc[0])
-        st.markdown(f'1. **Sales scale and period caution.** The 2025 source-file total changed {g:+.1f}% from 2024. 2026 is partial at the review cutoff; its like-for-like sales change versus Jan 1-Dec 3, 2025 is {float(same.loc[same.Source_Year.eq(2026),"Like_for_Like_Sales_Growth_Pct"].iloc[0]):+.1f}%. This supports reporting observed growth, not forecasting a full 2026 year.')
+        same26=same.loc[same.Source_Year.eq(2026),'Like_for_Like_Sales_Growth_Pct']
+        period_note=(f'2026 through Dec 3 was {float(same26.iloc[0]):+.1f}% versus the same 2025 period.' if len(same26) else 'The 2026 like-for-like period is outside these filters.')
+        findings.append(('01 / PERIOD','Growth needs a fair comparison',f'2025 sales changed {g:+.1f}% from 2024. {period_note} This is observed growth, not a full-year forecast.'))
+    else:
+        findings.append(('01 / PERIOD','Compare like periods', 'The current year filter does not include both 2024 and 2025, so this view does not calculate their annual growth comparison.'))
     if len(cats):
         top=cats.sort_values('Net_Sales',ascending=False).iloc[0]; top_share=100*top.Net_Sales/cats.Net_Sales.sum(); best=cats.sort_values('Margin_Pct',ascending=False).iloc[0]
-        st.markdown(f'2. **Portfolio concentration and margin trade-off.** {top.Category} contributes {top_share:.1f}% of filtered net sales at {top.Margin_Pct:.1f}% estimated margin; {best.Category} has the highest category margin ({best.Margin_Pct:.1f}%). Preserve the large revenue base while testing mix and margin opportunities.')
+        findings.append(('02 / PRODUCT MIX','Scale and margin tell different stories',f'{top.Category} contributes {top_share:.1f}% of filtered sales at {top.Margin_Pct:.1f}% estimated margin. {best.Category} has the highest category margin ({best.Margin_Pct:.1f}%). Protect the sales base while investigating mix.'))
     high=bands.loc[bands.Discount_Band.eq('>20%')]
     high=high.iloc[0] if len(high) else None
     if high is not None:
-        st.markdown(f'3. **Discount and regional review signals.** The >20% band has {int(high.Transactions):,} filtered transactions and INR {high.Estimated_Contribution_Profit:,.0f} estimated contribution ({high.Margin_Pct:.1f}% margin). The region with the lowest observed margin is {regions_summary.sort_values("Margin_Pct").iloc[0].Region} ({regions_summary.Margin_Pct.min():.1f}%). These signals prioritize investigation; they do not identify causes.')
+        findings.append(('03 / CONTRIBUTION','Two signals deserve a closer look',f'The >20% band has {int(high.Transactions):,} transactions and INR {high.Estimated_Contribution_Profit:,.0f} estimated contribution ({high.Margin_Pct:.1f}% margin). {regions_summary.sort_values("Margin_Pct").iloc[0].Region} has the lowest regional margin ({regions_summary.Margin_Pct.min():.1f}%). These are review signals, not causes.'))
     else:
-        st.markdown(f'3. **Discount and regional review signals.** The selected rows contain no >20% discount transactions. The lowest-margin region is {regions_summary.sort_values("Margin_Pct").iloc[0].Region} ({regions_summary.Margin_Pct.min():.1f}%). No discount-band conclusion is drawn for this filtered subset.')
-    st.markdown('### Two priority actions')
+        findings.append(('03 / CONTRIBUTION','Check the filtered sample',f'The selected rows have no >20% discount transactions. {regions_summary.sort_values("Margin_Pct").iloc[0].Region} has the lowest regional margin ({regions_summary.Margin_Pct.min():.1f}%). No discount-band conclusion is drawn for this subset.'))
+    st.markdown('<div class="decision-kicker">THE READOUT &nbsp; / &nbsp; 03 CONNECTED FINDINGS</div>',unsafe_allow_html=True)
+    finding_cols=st.columns(len(findings))
+    for col,(number,title,copy) in zip(finding_cols,findings):
+        col.markdown(f'<article class="finding-card"><div class="finding-index">{escape(number)}</div><div class="finding-title">{escape(title)}</div><p class="finding-copy">{escape(copy)}</p></article>',unsafe_allow_html=True)
+    st.markdown('<div class="decision-kicker action-kicker-main">THE NEXT MOVES &nbsp; / &nbsp; 02 PRIORITY ACTIONS</div>',unsafe_allow_html=True)
     if high is not None:
         rec1=f'In the selected rows this band contains {int(high.Transactions):,} transactions, INR {high.Net_Sales:,.0f} net sales and INR {high.Estimated_Contribution_Profit:,.0f} estimated contribution ({high.Margin_Pct:.1f}% margin).'
     else:
         rec1='No >20% discount observations remain under the current filters; validate the full-data signal before applying the guardrail.'
-    st.markdown(f'1. **Pilot approval guardrails above 20% discount.** {rec1} Test against comparable products, regions and periods before expansion. Benefit: limit discounts that may erode contribution while measuring conversion and sales trade-offs. First investigate promotion eligibility, product baseline margin and repeat purchases. **KPI:** estimated contribution margin and contribution per order, with net-sales and conversion guardrails.')
     low=regions_summary.sort_values('Margin_Pct').iloc[0]
-    st.markdown(f'2. **Diagnose {low.Region} regional economics before changing offers.** Its filtered estimated margin is {low.Margin_Pct:.1f}% on INR {low.Net_Sales:,.0f} sales and {int(low.Transactions):,} transactions. Decompose category, discount, shipping and order-size mix, then pilot one evidence-supported change. Benefit: target effort to the lowest-margin region. First test whether the gap persists among comparable products, customer segments and shipping lanes. **KPI:** regional estimated contribution margin and contribution per transaction, with sales and mix against a pre-pilot baseline.')
+    action_cols=st.columns(2)
+    action_cols[0].markdown(f'''<article class="action-card"><div class="action-kicker">01 &nbsp; / &nbsp; TEST A GUARDRAIL</div><div class="action-title">Pilot approval above 20% discount</div><div class="action-evidence">{escape(rec1)}</div><p class="action-copy">Compare similar products, regions and periods before expanding. Check promotion eligibility, baseline product margin, conversion and repeat purchases.</p><p class="action-meta"><b>Track:</b> contribution margin and contribution per order, with sales and conversion guardrails.</p></article>''',unsafe_allow_html=True)
+    action_cols[1].markdown(f'''<article class="action-card"><div class="action-kicker">02 &nbsp; / &nbsp; FIND THE DRIVER</div><div class="action-title">Diagnose {escape(str(low.Region))} before changing offers</div><div class="action-evidence">{low.Margin_Pct:.1f}% estimated margin across INR {low.Net_Sales:,.0f} sales and {int(low.Transactions):,} transactions.</div><p class="action-copy">Break down category, discount, shipping and order size; then test whether the gap remains among comparable products, segments and shipping lanes.</p><p class="action-meta"><b>Track:</b> regional contribution margin and contribution per transaction, alongside sales mix.</p></article>''',unsafe_allow_html=True)
     st.caption('Both actions are proposed tests, not causal conclusions. Contribution profit is an estimate from supplied product cost and transaction shipping expense; it excludes other operating costs and taxes.')
     with st.expander('Future-dated source records and provenance'):
         if audit:
