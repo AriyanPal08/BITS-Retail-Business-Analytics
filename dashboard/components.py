@@ -7,32 +7,57 @@ import streamlit as st
 NAVY='#5E93B5'; TEAL='#52A89C'; GOLD='#E1AA50'; RED='#D86F61'; BLUE='#668BC5'
 MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 
-def theme_chart(fig):
+def chart_palette():
+    """Return the current semantic chart palette from Streamlit's active theme."""
     try:
         theme=st.context.theme
-        base=theme.get('base','light') if theme else 'light'
+        base=getattr(theme,'type',None) if theme else None
+        if not base and theme:
+            try: base=theme.get('type') or theme.get('base')
+            except AttributeError: pass
+        if not base: base=st.get_option('theme.base') or 'light'
     except Exception:
         base=st.get_option('theme.base') or 'light'
-    dark=base=='dark'
-    ink='#F2EEE7' if dark else '#293438'
-    grid='rgba(230,238,235,.14)' if dark else 'rgba(41,52,56,.12)'
+    if base=='dark':
+        return {'series_a':'#F5D58B','series_b':'#E78A48','sales':'#F0B84B','profit':'#E78A48','warning':'#E76F51','support':'#C94F55','neutral':'#ACA19C','ink':'#F5F0ED','grid':'rgba(255,240,225,.10)','scale':['#C94F55','#E78A48','#F0B84B','#F5D58B']}
+    return {'series_a':'#638B73','series_b':'#EBA7BB','sales':'#77B99A','profit':'#CF7895','warning':'#CF7895','support':'#A8D5BA','neutral':'#4B5050','ink':'#272B29','grid':'rgba(50,65,55,.11)','scale':['#CF7895','#EBA7BB','#A8D5BA','#77B99A']}
+
+def theme_chart(fig):
+    colors=chart_palette()
+    replacements={NAVY:colors['series_a'],BLUE:colors['support'],TEAL:colors['sales'],GOLD:colors['profit'],RED:colors['warning'],
+                  NAVY.lower():colors['series_a'],BLUE.lower():colors['support'],TEAL.lower():colors['sales'],GOLD.lower():colors['profit'],RED.lower():colors['warning'],
+                  '#E3E9EE':colors['grid'],'#93A0AA':colors['neutral'],'#7D8993':colors['neutral']}
+    def recolor(value):
+        if isinstance(value,str): return replacements.get(value,replacements.get(value.upper(),value))
+        if isinstance(value,(list,tuple)): return [recolor(item) for item in value]
+        return value
     fig.update_layout(
         paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-        font={'family':'DM Sans, sans-serif','color':ink},
-        title_font={'family':'Space Grotesk, sans-serif','size':18,'color':ink},
-        legend_font={'color':ink}, hoverlabel={'font_family':'DM Sans, sans-serif'},
+        font={'family':'Outfit, sans-serif','color':colors['ink']},
+        title_font={'family':'Space Grotesk, sans-serif','size':18,'color':colors['ink']},
+        legend_font={'color':colors['ink']}, hoverlabel={'font_family':'Outfit, sans-serif','bgcolor':'#211C1B' if colors['ink']=='#F5F0ED' else '#FFFFFF','font':{'color':colors['ink']}},
+        colorway=[colors[k] for k in ('series_a','series_b','sales','profit','warning','support')],
     )
-    fig.update_xaxes(color=ink,gridcolor=grid,zerolinecolor=grid,title_font={'color':ink},tickfont={'color':ink})
-    fig.update_yaxes(color=ink,gridcolor=grid,zerolinecolor=grid,title_font={'color':ink},tickfont={'color':ink})
+    fig.update_xaxes(color=colors['ink'],gridcolor=colors['grid'],zerolinecolor=colors['neutral'],title_font={'color':colors['ink']},tickfont={'color':colors['ink']})
+    fig.update_yaxes(color=colors['ink'],gridcolor=colors['grid'],zerolinecolor=colors['neutral'],title_font={'color':colors['ink']},tickfont={'color':colors['ink']})
+    if 'coloraxis' in fig.layout:
+        fig.update_coloraxes(colorscale=[[i/(len(colors['scale'])-1),c] for i,c in enumerate(colors['scale'])],colorbar={'tickfont':{'color':colors['ink']},'title':{'font':{'color':colors['ink']}}})
     for trace in fig.data:
+        if getattr(trace,'marker',None) is not None and trace.marker.color is not None and not isinstance(trace.marker.color,(int,float)):
+            trace.marker.color=recolor(trace.marker.color)
+        if getattr(trace,'line',None) is not None and trace.line.color is not None:
+            trace.line.color=recolor(trace.line.color)
         if isinstance(trace,go.Heatmap):
-            trace.textfont={'color':ink,'size':10}
-            if dark:
-                trace.colorscale=[[0,'#26383b'],[.55,'#548984'],[1,'#b7d6c8']]
+            trace.textfont={'color':colors['ink'],'size':10}
+            trace.colorscale=[[i/(len(colors['scale'])-1),c] for i,c in enumerate(colors['scale'])]
+            trace.colorbar={'tickfont':{'color':colors['ink']},'title':{'font':{'color':colors['ink']}}}
+    fig.update_annotations(font={'color':colors['ink']})
+    for shape in fig.layout.shapes or []:
+        if shape.line and shape.line.color: shape.line.color=recolor(shape.line.color)
     return fig
 
 def money_axis(fig, axis='y'):
-    fig.update_layout(hovermode='closest',font={'family':'DM Sans, sans-serif'},paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',margin={'l':60,'r':20,'t':55,'b':45})
+    fig.update_layout(hovermode='closest',font={'family':'Outfit, sans-serif'},paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',margin={'l':60,'r':20,'t':55,'b':45})
     fig.update_yaxes(gridcolor='#E3E9EE',zerolinecolor='#93A0AA',title_text='INR lakh',tickformat=',.0f',ticksuffix=' L')
     fig.update_xaxes(showgrid=False)
     return theme_chart(fig)
@@ -115,7 +140,8 @@ def subcategory_contribution(df):
 
 def discount_scatter(df):
     x=df.copy();x['Discount_Percent']=100*x.Discount_Pct;x['Margin_Percent']=100*x.Estimated_Contribution_Margin
-    fig=px.scatter(x,x='Discount_Percent',y='Margin_Percent',color='Category',opacity=.48,labels={'Discount_Percent':'Discount (%)','Margin_Percent':'Estimated contribution margin (%)'},title='Discount versus estimated contribution margin',hover_data={'Order_ID':True,'Net_Sales':':,.0f','Estimated_Contribution_Profit':':,.0f','Discount_Percent':':.1f','Margin_Percent':':.1f'})
+    colors=chart_palette()
+    fig=px.scatter(x,x='Discount_Percent',y='Margin_Percent',color='Category',color_discrete_sequence=[colors['sales'],colors['profit'],colors['support'],colors['warning'],colors['series_a']],opacity=.48,labels={'Discount_Percent':'Discount (%)','Margin_Percent':'Estimated contribution margin (%)'},title='Discount versus estimated contribution margin',hover_data={'Order_ID':True,'Net_Sales':':,.0f','Estimated_Contribution_Profit':':,.0f','Discount_Percent':':.1f','Margin_Percent':':.1f'})
     fig.add_hline(y=0,line_color=RED,line_dash='dash',annotation_text='Zero contribution margin',annotation_position='bottom right')
     fig.update_layout(xaxis_title='Discount (%)',yaxis_title='Estimated contribution margin (%)',margin={'l':65,'r':25,'t':55,'b':45})
     # Force the scale to include every real observation, including negative margins.
