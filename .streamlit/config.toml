@@ -1,26 +1,15 @@
 [theme]
 base = "dark"
+primaryColor = "#F0B84B"
+backgroundColor = "#09090B"
+secondaryBackgroundColor = "#111014"
+textColor = "#F5F0ED"
+borderColor = "#3A302A"
 font = "Outfit:https://fonts.googleapis.com/css2?family=Outfit:wght@300..600&display=swap"
 headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
 baseFontSize = 16
 baseFontWeight = 350
 showWidgetBorder = true
 showSidebarBorder = true
-
-[theme.dark]
-primaryColor = "#987015"
-backgroundColor = "#09090B"
-secondaryBackgroundColor = "#171518"
-textColor = "#F5F0ED"
-borderColor = "#3A302A"
-chartCategoricalColors = ["#F0B84B", "#E78A48", "#E76F51", "#C94F55", "#F5D58B", "#ACA19C", "#D69A72", "#B97763", "#8E6C64", "#E6C7A8"]
-chartSequentialColors = ["#241B19", "#422720", "#63321F", "#85411F", "#A75527", "#C66F32", "#DE8E3F", "#E9AC4A", "#F0C366", "#F5D58B"]
-
-[theme.light]
-primaryColor = "#4D8061"
-backgroundColor = "#FBFDFB"
-secondaryBackgroundColor = "#F3F8F4"
-textColor = "#24262A"
-borderColor = "#DCE9E0"
-chartCategoricalColors = ["#638B73", "#77B99A", "#A8D5BA", "#EBA7BB", "#CF7895", "#8E6875", "#9DB7A2", "#D8A7B1", "#87918B", "#B7CDBD"]
-chartSequentialColors = ["#F7FBF8", "#E7F2EA", "#D1E7D9", "#B9DCC6", "#A2D0B4", "#8BC5A5", "#77B99A", "#659E82", "#55846B", "#426B56"]
+chartCategoricalColors = ["#F0B84B", "#E78A48", "#E76F51", "#C94F55", "#F5D58B", "#ACA19C"]
+chartSequentialColors = ["#1F1817", "#6B3423", "#C95E36", "#E78A48", "#F5D58B"]
