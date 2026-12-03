@@ -40,16 +40,48 @@ def load_audit(path):
     return obj.get('future_date_audit',obj)
 
 df=load_data(str(DATA)); audit=load_audit(str(AUDIT)) if AUDIT.exists() else {}
-st.markdown('''
-<section class="hero-shell">
-  <div>
-    <div class="hero-kicker">BITS Pilani Digital · Retail intelligence</div>
-    <div class="hero-title"><span>See the story</span><br><em>behind the numbers.</em></div>
-    <p class="hero-copy">A filterable view of sales, contribution, regional performance, product mix and discount signals across the 2024–2026 source files.</p>
-  </div>
-  <div class="hero-chip">Created by Ariyan Pal · 2025EB1100270</div>
-</section>
-''', unsafe_allow_html=True)
+hero_copy, hero_art = st.columns([1.15, .85])
+with hero_copy:
+    st.markdown('''
+    <section class="hero-copy-block">
+      <div class="hero-kicker"><span class="live-dot"></span> BITS PILANI DIGITAL &nbsp; / &nbsp; RETAIL INTELLIGENCE</div>
+      <h1 class="hero-title">See the story<br><em>behind the numbers.</em></h1>
+      <p class="hero-copy">A closer read of sales, contribution, regional performance, product mix and discount signals across the 2024–2026 source files.</p>
+      <div class="hero-byline"><span class="byline-rule"></span> CREATED BY &nbsp; <b>Ariyan Pal</b> &nbsp;·&nbsp; 2025EB1100270</div>
+    </section>
+    ''', unsafe_allow_html=True)
+with hero_art:
+    st.markdown('''
+    <div class="network-stage" role="img" aria-label="Decorative network of retail signals connecting customers, products and regions">
+      <div class="network-orbit orbit-one"></div><div class="network-orbit orbit-two"></div>
+      <svg class="retail-network" viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="coreGlow"><stop stop-color="#e8b56b" stop-opacity=".38"/><stop offset="1" stop-color="#e8b56b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="wire" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#62d6c3" stop-opacity=".08"/><stop offset=".55" stop-color="#71d8cb" stop-opacity=".65"/><stop offset="1" stop-color="#f0a17d" stop-opacity=".3"/></linearGradient>
+        </defs>
+        <circle cx="264" cy="185" r="150" fill="url(#coreGlow)"/>
+        <g fill="none" stroke="url(#wire)" stroke-width="1.2">
+          <path d="M75 102 Q170 18 260 180 T451 83"/><path d="M57 232 Q174 109 260 180 T456 278"/>
+          <path d="M118 328 Q158 230 260 180 T392 37"/><path d="M74 102 Q200 249 375 329"/>
+          <path d="M57 232 Q270 302 451 83"/><path d="M118 328 Q276 87 456 278"/>
+          <path d="M75 102 Q260 145 451 83"/><path d="M57 232 Q275 157 392 37"/>
+        </g>
+        <g fill="none" stroke="#76cfc4" stroke-opacity=".23" stroke-width=".8" stroke-dasharray="2 8">
+          <ellipse cx="260" cy="184" rx="186" ry="83" transform="rotate(-24 260 184)"/><ellipse cx="260" cy="184" rx="156" ry="119" transform="rotate(39 260 184)"/>
+        </g>
+        <g fill="#b8e8dc" fill-opacity=".85">
+          <circle cx="75" cy="102" r="4"/><circle cx="57" cy="232" r="3.5"/><circle cx="118" cy="328" r="3"/>
+          <circle cx="451" cy="83" r="4"/><circle cx="456" cy="278" r="3.5"/><circle cx="392" cy="37" r="3"/><circle cx="375" cy="329" r="3"/>
+        </g>
+        <g fill="#e9a17c"><circle cx="260" cy="180" r="7"/><circle cx="191" cy="105" r="3"/><circle cx="332" cy="250" r="3"/><circle cx="302" cy="95" r="2.5"/></g>
+        <g fill="#f2eee6" font-family="'Space Grotesk',sans-serif" font-size="10" letter-spacing="2.2">
+          <text x="24" y="88">CUSTOMERS</text><text x="8" y="255">REGIONS</text><text x="89" y="357">ORDERS</text>
+          <text x="413" y="63">PRODUCTS</text><text x="417" y="302">SIGNALS</text><text x="364" y="20">MIX</text>
+        </g>
+      </svg>
+      <div class="network-caption"><span class="caption-pulse"></span> RETAIL SIGNALS <i>·</i> 2024—26</div>
+    </div>
+    ''', unsafe_allow_html=True)
 st.caption('Historical performance is evaluated as of 3 Dec 2026 · Currency: INR')
 
 with st.sidebar:
@@ -78,11 +110,14 @@ else:
 
 sales=float(f.Net_Sales.sum()); contribution=float(f.Estimated_Contribution_Profit.sum())
 margin=contribution/sales if sales else float('nan')
-k=st.columns(4)
-k[0].metric('Net sales',f'₹{sales:,.0f}')
-k[1].metric('Estimated contribution profit',f'₹{contribution:,.0f}')
-k[2].metric('Estimated contribution margin',f'{margin:.1%}' if pd.notna(margin) else 'n/a')
-k[3].metric('Transactions in view',f'{len(f):,}')
+metric_cards = [
+    ('sales', 'NET SALES', f'₹{sales:,.0f}', 'FILTERED TOTAL'),
+    ('profit', 'EST. CONTRIBUTION PROFIT', f'₹{contribution:,.0f}', 'AFTER PRODUCT COST & SHIPPING'),
+    ('margin', 'EST. CONTRIBUTION MARGIN', f'{margin:.1%}' if pd.notna(margin) else 'n/a', 'CONTRIBUTION / NET SALES'),
+    ('orders', 'TRANSACTIONS IN VIEW', f'{len(f):,}', 'FILTERED ROW COUNT'),
+]
+cards_html = ''.join(f'<article class="metric-card metric-{kind}"><div class="metric-topline"><span class="metric-label">{label}</span><span class="metric-mark"></span></div><div class="metric-value">{value}</div><div class="metric-context">{context}</div><div class="metric-signal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>' for kind,label,value,context in metric_cards)
+st.markdown(f'<section class="metric-grid">{cards_html}</section>', unsafe_allow_html=True)
 st.caption(f'All cards and charts use the same filtered transaction rows. Scope: {scope}.')
 
 s=summarize(f,include_future=include_future)
