@@ -21,6 +21,7 @@ from src.analytics import summarize
 DATA=ROOT/'Retail_Cleaned_Dataset.csv'
 if not DATA.exists(): DATA=ROOT/'data'/'processed'/'Retail_Cleaned_Dataset.csv'
 AUDIT=ROOT/'future_date_audit.json'
+if not AUDIT.exists(): AUDIT=ROOT/'data'/'audit'/'future_date_audit.json'
 if not AUDIT.exists(): AUDIT=ROOT/'reports'/'source_profile.json'
 
 st.set_page_config(page_title='BITS Retail Business Intelligence',page_icon='📊',layout='wide')
@@ -40,6 +41,7 @@ def load_audit(path):
 df=load_data(str(DATA)); audit=load_audit(str(AUDIT)) if AUDIT.exists() else {}
 st.title('Retail business intelligence')
 st.caption('BITS Pilani Digital | 2024-2026 source files | INR | Historical performance evaluated as of 3 Dec 2026')
+st.markdown('<div class="creator-badge">Created by Ariyan Pal · 2025EB1100270</div>', unsafe_allow_html=True)
 
 with st.sidebar:
     st.header('Filters')
@@ -160,3 +162,4 @@ with q5:
         st.write(f'Filtered rows: {len(f):,}; all matched product/customer keys; row-level formulas reconcile. Future-dated 2026 records remain in the file with Date_Status_at_Review and are excluded by default.')
 
 st.download_button('Download filtered rows',f.to_csv(index=False).encode('utf-8'),'Retail_Cleaned_Dataset_filtered.csv','text/csv')
+st.markdown('<div class="dashboard-footer">Created by Ariyan Pal · 2025EB1100270 · BITS Pilani Digital</div>', unsafe_allow_html=True)
