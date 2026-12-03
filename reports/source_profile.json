@@ -1,0 +1,545 @@
+{
+  "annual_sources": {
+    "BITS_Retail_2024.xlsx": {
+      "sheet": "Orders_2024",
+      "rows": 362,
+      "columns": [
+        "Order_ID",
+        "Order_Date",
+        "Customer_ID",
+        "Product_ID",
+        "Region",
+        "Quantity",
+        "Unit_Price",
+        "Discount_Pct",
+        "Shipping_Cost",
+        "Source_Year"
+      ],
+      "types": {
+        "Order_ID": "str",
+        "Order_Date": "str",
+        "Customer_ID": "str",
+        "Product_ID": "str",
+        "Region": "str",
+        "Quantity": "int64",
+        "Unit_Price": "float64",
+        "Discount_Pct": "float64",
+        "Shipping_Cost": "float64",
+        "Source_Year": "int64"
+      },
+      "missing": {
+        "Order_ID": 0,
+        "Order_Date": 0,
+        "Customer_ID": 0,
+        "Product_ID": 0,
+        "Region": 0,
+        "Quantity": 0,
+        "Unit_Price": 0,
+        "Discount_Pct": 0,
+        "Shipping_Cost": 0,
+        "Source_Year": 0
+      },
+      "exact_duplicate_rows": 2,
+      "duplicate_order_ids": 2,
+      "date_min": "2024-01-01 00:00:00",
+      "date_max": "2024-12-28 00:00:00"
+    },
+    "BITS_Retail_2025.xlsx": {
+      "sheet": "Orders_2025",
+      "rows": 442,
+      "columns": [
+        "Order_ID",
+        "Order_Date",
+        "Customer_ID",
+        "Product_ID",
+        "Region",
+        "Quantity",
+        "Unit_Price",
+        "Discount_Pct",
+        "Shipping_Cost",
+        "Source_Year"
+      ],
+      "types": {
+        "Order_ID": "str",
+        "Order_Date": "str",
+        "Customer_ID": "str",
+        "Product_ID": "str",
+        "Region": "str",
+        "Quantity": "int64",
+        "Unit_Price": "float64",
+        "Discount_Pct": "float64",
+        "Shipping_Cost": "float64",
+        "Source_Year": "int64"
+      },
+      "missing": {
+        "Order_ID": 0,
+        "Order_Date": 0,
+        "Customer_ID": 0,
+        "Product_ID": 0,
+        "Region": 0,
+        "Quantity": 0,
+        "Unit_Price": 0,
+        "Discount_Pct": 0,
+        "Shipping_Cost": 0,
+        "Source_Year": 0
+      },
+      "exact_duplicate_rows": 2,
+      "duplicate_order_ids": 2,
+      "date_min": "2025-01-01 00:00:00",
+      "date_max": "2025-12-28 00:00:00"
+    },
+    "BITS_Retail_2026.xlsx": {
+      "sheet": "Orders_2026",
+      "rows": 512,
+      "columns": [
+        "Order_ID",
+        "Order_Date",
+        "Customer_ID",
+        "Product_ID",
+        "Region",
+        "Quantity",
+        "Unit_Price",
+        "Discount_Pct",
+        "Shipping_Cost",
+        "Source_Year"
+      ],
+      "types": {
+        "Order_ID": "str",
+        "Order_Date": "str",
+        "Customer_ID": "str",
+        "Product_ID": "str",
+        "Region": "str",
+        "Quantity": "int64",
+        "Unit_Price": "float64",
+        "Discount_Pct": "float64",
+        "Shipping_Cost": "float64",
+        "Source_Year": "int64"
+      },
+      "missing": {
+        "Order_ID": 0,
+        "Order_Date": 0,
+        "Customer_ID": 0,
+        "Product_ID": 0,
+        "Region": 0,
+        "Quantity": 0,
+        "Unit_Price": 0,
+        "Discount_Pct": 0,
+        "Shipping_Cost": 0,
+        "Source_Year": 0
+      },
+      "exact_duplicate_rows": 2,
+      "duplicate_order_ids": 2,
+      "date_min": "2026-01-03 00:00:00",
+      "date_max": "2026-12-28 00:00:00"
+    }
+  },
+  "masters": {
+    "Product_Master": {
+      "rows": 15,
+      "columns": [
+        "Product_ID",
+        "Product_Name",
+        "Category",
+        "Subcategory",
+        "Unit_Cost",
+        "Source_Category"
+      ],
+      "key_unique": true,
+      "duplicate_keys": 0,
+      "missing": {
+        "Product_ID": 0,
+        "Product_Name": 0,
+        "Category": 0,
+        "Subcategory": 0,
+        "Unit_Cost": 0,
+        "Source_Category": 0
+      },
+      "category_counts": {
+        "Technology": 5,
+        "Furniture": 5,
+        "Office Supplies": 5
+      },
+      "subcategory_counts": {
+        "Accessories": 3,
+        "Storage": 3,
+        "Paper": 2,
+        "Computers": 1,
+        "Monitors": 1,
+        "Phones": 1,
+        "Chairs": 1,
+        "Desks": 1,
+        "Writing": 1,
+        "Ink": 1
+      }
+    },
+    "Customer_Master": {
+      "rows": 220,
+      "columns": [
+        "Customer_ID",
+        "Customer_Segment"
+      ],
+      "key_unique": true,
+      "duplicate_keys": 0,
+      "missing": {
+        "Customer_ID": 0,
+        "Customer_Segment": 0
+      },
+      "segment_counts": {
+        "Consumer": 114,
+        "Corporate": 63,
+        "Small Business": 43
+      }
+    }
+  },
+  "append_schema_match": true,
+  "combined_before_cleaning": 1316,
+  "exact_duplicates_removed": 6,
+  "integrated_after_preparation": 1310,
+  "data_issues": {
+    "exact_duplicate_rows_removed": 6,
+    "duplicate_order_ids_after_cleaning": 0,
+    "missing_values": {
+      "Order_ID": 0,
+      "Order_Date": 0,
+      "Customer_ID": 0,
+      "Product_ID": 0,
+      "Region": 0,
+      "Quantity": 0,
+      "Unit_Price": 0,
+      "Discount_Pct": 0,
+      "Shipping_Cost": 0,
+      "Source_Year": 0,
+      "Product_Name": 0,
+      "Category": 0,
+      "Subcategory": 0,
+      "Unit_Cost": 0,
+      "Source_Category": 0,
+      "Customer_Segment": 0,
+      "Product_Matched": 0,
+      "Customer_Matched": 0,
+      "Gross_Sales": 0,
+      "Discount_Amount": 0,
+      "Net_Sales": 0,
+      "Product_Cost": 0,
+      "Estimated_Contribution_Profit": 0,
+      "Estimated_Contribution_Margin": 0,
+      "Order_Month": 0,
+      "Year_Month": 0,
+      "Date_Status_at_Review": 0,
+      "Discount_Band": 0
+    },
+    "unmatched_products": 0,
+    "unmatched_customers": 0,
+    "invalid_or_missing_dates": 0,
+    "qty_le_zero": 0,
+    "unit_price_le_zero": 0,
+    "unit_cost_le_zero": 0,
+    "discount_out_of_range": 0,
+    "shipping_cost_negative": 0,
+    "category_counts_original": {
+      "Furniture": 5,
+      "Technology": 4,
+      "Office Supplies": 3,
+      "Tech": 1,
+      "Office Suply": 1,
+      "Office Suppllies": 1
+    },
+    "category_counts_standardized": {
+      "Technology": 5,
+      "Furniture": 5,
+      "Office Supplies": 5
+    },
+    "category_labels_mapped": 3,
+    "source_year_date_mismatches": 0,
+    "future_dated_2026_raw_rows_after_review_cutoff": 41,
+    "future_dated_2026_exact_duplicate_copies": 1,
+    "future_dated_2026_retained_unique_rows": 40,
+    "future_date_audit": {
+      "review_cutoff": "2026-12-03",
+      "source_workbook": "BITS_Retail_2026.xlsx",
+      "source_metadata": {
+        "creator": "openpyxl",
+        "created": "2026-12-03 14:17:06.795556",
+        "modified": "2026-12-03 14:17:06.795556"
+      },
+      "raw_future_rows": 41,
+      "exact_duplicate_copies_among_future_rows": 1,
+      "distinct_retained_future_rows": 40,
+      "dates": [
+        {
+          "date": "2026-12-04",
+          "source_rows": 4
+        },
+        {
+          "date": "2026-12-05",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-06",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-07",
+          "source_rows": 2
+        },
+        {
+          "date": "2026-12-09",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-11",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-13",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-14",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-16",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-17",
+          "source_rows": 3
+        },
+        {
+          "date": "2026-12-18",
+          "source_rows": 4
+        },
+        {
+          "date": "2026-12-19",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-20",
+          "source_rows": 3
+        },
+        {
+          "date": "2026-12-21",
+          "source_rows": 2
+        },
+        {
+          "date": "2026-12-22",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-23",
+          "source_rows": 2
+        },
+        {
+          "date": "2026-12-24",
+          "source_rows": 2
+        },
+        {
+          "date": "2026-12-25",
+          "source_rows": 1
+        },
+        {
+          "date": "2026-12-26",
+          "source_rows": 4
+        },
+        {
+          "date": "2026-12-27",
+          "source_rows": 2
+        },
+        {
+          "date": "2026-12-28",
+          "source_rows": 3
+        }
+      ],
+      "provenance_determined": false,
+      "provenance_assessment": "Source workbook contains these dates; the guide gives a 2024-2026 dataset scope but does not identify planned, synthetic, or future-extract records. Treat as unobserved future-dated source records at the review cutoff."
+    }
+  },
+  "future_date_audit": {
+    "review_cutoff": "2026-12-03",
+    "source_workbook": "BITS_Retail_2026.xlsx",
+    "source_metadata": {
+      "creator": "openpyxl",
+      "created": "2026-12-03 14:17:06.795556",
+      "modified": "2026-12-03 14:17:06.795556"
+    },
+    "raw_future_rows": 41,
+    "exact_duplicate_copies_among_future_rows": 1,
+    "distinct_retained_future_rows": 40,
+    "dates": [
+      {
+        "date": "2026-12-04",
+        "source_rows": 4
+      },
+      {
+        "date": "2026-12-05",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-06",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-07",
+        "source_rows": 2
+      },
+      {
+        "date": "2026-12-09",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-11",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-13",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-14",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-16",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-17",
+        "source_rows": 3
+      },
+      {
+        "date": "2026-12-18",
+        "source_rows": 4
+      },
+      {
+        "date": "2026-12-19",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-20",
+        "source_rows": 3
+      },
+      {
+        "date": "2026-12-21",
+        "source_rows": 2
+      },
+      {
+        "date": "2026-12-22",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-23",
+        "source_rows": 2
+      },
+      {
+        "date": "2026-12-24",
+        "source_rows": 2
+      },
+      {
+        "date": "2026-12-25",
+        "source_rows": 1
+      },
+      {
+        "date": "2026-12-26",
+        "source_rows": 4
+      },
+      {
+        "date": "2026-12-27",
+        "source_rows": 2
+      },
+      {
+        "date": "2026-12-28",
+        "source_rows": 3
+      }
+    ],
+    "provenance_determined": false,
+    "provenance_assessment": "Source workbook contains these dates; the guide gives a 2024-2026 dataset scope but does not identify planned, synthetic, or future-extract records. Treat as unobserved future-dated source records at the review cutoff."
+  },
+  "validation": {
+    "append_row_count_preserved": true,
+    "product_master_unique": true,
+    "customer_master_unique": true,
+    "order_ids_unique": true,
+    "net_sales_reconciles": "True",
+    "profit_reconciles": "True",
+    "all_products_matched": "True",
+    "all_customers_matched": "True",
+    "dates_parse": "True",
+    "review_date_status_consistent": "True",
+    "future_dated_source_rows_retained_after_exact_copy_handling": true,
+    "future_dated_rows_flagged": "True"
+  },
+  "year_coverage": [
+    {
+      "Source_Year": "2024",
+      "rows": "360",
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-28",
+      "months_observed": "12"
+    },
+    {
+      "Source_Year": "2025",
+      "rows": "440",
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-28",
+      "months_observed": "12"
+    },
+    {
+      "Source_Year": "2026",
+      "rows": "510",
+      "first_date": "2026-01-03",
+      "last_date": "2026-12-28",
+      "months_observed": "12"
+    }
+  ],
+  "guide": [
+    {
+      "Field": "Dataset",
+      "Definition": "Retail transactions for 2024-2026"
+    },
+    {
+      "Field": "Currency",
+      "Definition": "INR (₹)"
+    },
+    {
+      "Field": "Unit_Price",
+      "Definition": "Selling price per item before discount"
+    },
+    {
+      "Field": "Discount_Pct",
+      "Definition": "Fraction of unit price discounted: 0.10 means 10%"
+    },
+    {
+      "Field": "Unit_Cost",
+      "Definition": "Cost to retailer for one unit; sourced from Product Master"
+    },
+    {
+      "Field": "Shipping_Cost",
+      "Definition": "Shipping expense for entire transaction"
+    },
+    {
+      "Field": "Order_ID",
+      "Definition": "Unique identifier for a transaction"
+    },
+    {
+      "Field": "Order_Date",
+      "Definition": "Transaction date in YYYY-MM-DD format"
+    },
+    {
+      "Field": "Region",
+      "Definition": "Region where transaction occurred"
+    },
+    {
+      "Field": "Product_ID",
+      "Definition": "Key for Product Master"
+    },
+    {
+      "Field": "Customer_ID",
+      "Definition": "Key for Customer Master"
+    },
+    {
+      "Field": "Category",
+      "Definition": "Product category"
+    }
+  ]
+}

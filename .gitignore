@@ -1,0 +1,45 @@
+# Supplied assignment source workbooks and brief (keep local, never commit)
+/BITS_Retail_2024.xlsx
+/BITS_Retail_2025.xlsx
+/BITS_Retail_2026.xlsx
+/BITS_Retail_Master.xlsx
+/BITS_Retail_Student_Guide.xlsx
+/BITS_Final_Student_Assignment_and_Rubric.docx
+/data/raw/*.xlsx
+/data/raw/*.xls
+/data/raw/*.docx
+/data/raw/*.pdf
+
+# Local archives and duplicate submission staging
+/data/archive/
+/submission/
+/.dashboard_deps/
+/.venv/
+/venv/
+
+# Generated workbook copies; the cleaning log workbook in reports is intentional
+/Retail_Cleaned_Dataset.xlsx
+/Data_Cleaning_Log.xlsx
+/data/processed/*.xlsx
+/data/processed/~$*.xlsx
+/reports/*.xlsx
+!/reports/Data_Cleaning_Log.xlsx
+/data/audit/Data_Cleaning_Log.csv
+/data/audit/qa_summary.json
+/reports/Data_Cleaning_Log.csv
+
+# Local runtimes, credentials, and editor files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.log
+.pytest_cache/
+
+# Local chart exports and dashboard screenshots
+/reports/figures/
+/reports/dashboard_screenshots/

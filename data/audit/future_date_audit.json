@@ -1,0 +1,100 @@
+{
+  "review_cutoff": "2026-12-03",
+  "source_workbook": "BITS_Retail_2026.xlsx",
+  "source_metadata": {
+    "creator": "openpyxl",
+    "created": "2026-12-03 14:17:06.795556",
+    "modified": "2026-12-03 14:17:06.795556"
+  },
+  "raw_future_rows": 41,
+  "exact_duplicate_copies_among_future_rows": 1,
+  "distinct_retained_future_rows": 40,
+  "dates": [
+    {
+      "date": "2026-12-04",
+      "source_rows": 4
+    },
+    {
+      "date": "2026-12-05",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-06",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-07",
+      "source_rows": 2
+    },
+    {
+      "date": "2026-12-09",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-11",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-13",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-14",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-16",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-17",
+      "source_rows": 3
+    },
+    {
+      "date": "2026-12-18",
+      "source_rows": 4
+    },
+    {
+      "date": "2026-12-19",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-20",
+      "source_rows": 3
+    },
+    {
+      "date": "2026-12-21",
+      "source_rows": 2
+    },
+    {
+      "date": "2026-12-22",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-23",
+      "source_rows": 2
+    },
+    {
+      "date": "2026-12-24",
+      "source_rows": 2
+    },
+    {
+      "date": "2026-12-25",
+      "source_rows": 1
+    },
+    {
+      "date": "2026-12-26",
+      "source_rows": 4
+    },
+    {
+      "date": "2026-12-27",
+      "source_rows": 2
+    },
+    {
+      "date": "2026-12-28",
+      "source_rows": 3
+    }
+  ],
+  "provenance_determined": false,
+  "provenance_assessment": "Source workbook contains these dates; the guide gives a 2024-2026 dataset scope but does not identify planned, synthetic, or future-extract records. Treat as unobserved future-dated source records at the review cutoff."
+}
