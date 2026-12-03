@@ -1,8 +1,16 @@
 """Interactive dashboard answering the five official management questions."""
 from pathlib import Path
+import sys
 import json
 import pandas as pd
 import streamlit as st
+
+# Streamlit Cloud executes this file from the dashboard directory. Add the
+# repository root explicitly so the shared src package is importable there.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from styles import CSS
 from components import (annual_sales, monthly_sales, seasonality_heatmap,
                         regional_scatter, regional_margin, category_contribution,
@@ -10,7 +18,6 @@ from components import (annual_sales, monthly_sales, seasonality_heatmap,
 from src.dashboard_data import filter_transactions
 from src.analytics import summarize
 
-ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'Retail_Cleaned_Dataset.csv'
 if not DATA.exists(): DATA=ROOT/'data'/'processed'/'Retail_Cleaned_Dataset.csv'
 AUDIT=ROOT/'future_date_audit.json'
